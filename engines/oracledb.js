@@ -104,7 +104,7 @@ class OracleDB extends MultiDbORM {
                     }
                 }
             }
-        })
+        }).catch(MultiDbORM.rethrowSqlError)
 
 
     }
