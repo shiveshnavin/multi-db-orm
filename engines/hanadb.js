@@ -42,13 +42,14 @@ class HanaDB extends MultiDbORM {
 
   async run(query) {
     const that = this;
+    let suffix = "";
     this.reqMade++;
     return new Promise((resolve, reject) => {
       var conn = this.pool.getConnection();
       conn.exec(query, (err, result) => {
         conn.disconnect();
         if (err) {
-          err.message = err.message + " query=" + query;
+          suffix = " query=" + query;
           reject(err);
         } else {
           resolve(result);
@@ -57,7 +58,7 @@ class HanaDB extends MultiDbORM {
           console.log("Query", query, "->", result);
         }
       });
-    });
+    }).catch((err) => MultiDbORM.rethrowSqlError(err, suffix));
   }
 
   async get(modelname, filter, options) {

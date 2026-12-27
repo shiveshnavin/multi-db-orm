@@ -44,7 +44,7 @@ class BigQueryDB {
       if (this.loglevel > 0) {
         console.error("BigQuery Error:", query, " -> ", err);
       }
-      throw err;
+      MultiDbORM.rethrowSqlError(err);
     }
   }
 

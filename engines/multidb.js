@@ -16,6 +16,22 @@ class MultiDbORM {
         this.metrics = new Metrics(this.loglevel)
     }
 
+    static rethrowSqlError(error, suffix = '') {
+        const prefix = 'SQL ERR: '
+        try {
+            const message = error?.message
+            if (typeof message === 'string') {
+                const tagged = message.startsWith(prefix)
+                if (!tagged || suffix) {
+                    error.message = (tagged ? message : prefix + message) + suffix
+                }
+            }
+        } catch {
+            // Keep the driver error if its message is read-only or an accessor throws.
+        }
+        throw error
+    }
+
     setLogLevel(level) {
         this.loglevel = level;
         this.metrics.setLogLevel(level);

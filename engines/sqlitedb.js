@@ -35,7 +35,7 @@ class SQLiteDB extends MultiDbORM {
         else resolve(resp);
         if (that.loglevel > 3) console.log("Query ", query, " -> ", resp);
       });
-    });
+    }).catch(MultiDbORM.rethrowSqlError);
   }
 
   async get(modelname, filter, options) {
