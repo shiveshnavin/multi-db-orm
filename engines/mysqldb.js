@@ -60,7 +60,7 @@ class MySQLDB extends MultiDbORM {
           console.log("Query ", query, " -> ", results);
         }
       });
-    });
+    }).catch(MultiDbORM.rethrowSqlError);
   }
 
   async get(modelname, filter, options) {
